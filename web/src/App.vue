@@ -8,6 +8,7 @@ import Backdrop from './shell/Backdrop.vue';
 import Fab from './shell/Fab.vue';
 import { usePeek } from './shell/peek';
 import WelcomeDialog from './shell/WelcomeDialog.vue';
+import LanguagePrompt from './shell/LanguagePrompt.vue';
 import { readPref, writePref } from './prefs';
 import { pages, islandPages } from './pages';
 import { t } from './i18n';
@@ -97,6 +98,7 @@ const year = new Date().getFullYear();
   </div>
   <Fab />
   <WelcomeDialog v-if="welcome" @close="closeWelcome" />
+  <LanguagePrompt />
   <ToastHost />
 </template>
 

@@ -134,5 +134,9 @@
   "Web_WelcomeUiTitle": "右下のボタン",
   "Web_WelcomeUiText": "集音記録の取得やデータの更新など、各ページの操作は右下のボタンにあります。空いている所にマウスを置くと画面が薄くなり、背景を眺められます。",
   "Web_WelcomeStart": "はじめる",
-  "Web_WelcomeReopen": "使い方"
+  "Web_WelcomeReopen": "使い方",
+  "Web_LangPromptTitle": "現在の表示言語：{0}",
+  "Web_LangPromptHint": "別の言語に切り替えますか？後から設定でも変更できます。",
+  "Web_LangPromptKeep": "このまま",
+  "Web_LangPromptSwitch": "{0}に切り替え"
 }

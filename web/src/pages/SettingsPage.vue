@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import ToggleSwitch from '../components/ToggleSwitch.vue';
-import { t, language, languages, setLanguage, type Language } from '../i18n';
+import { t, language, languages, languageNames, setLanguage, type Language } from '../i18n';
 import { preset, accent, presets, accents, presetSwatch, accentSwatch, reducedMotion, setReducedMotion, applyTheme } from '../theme';
 import { backdropMode, backdropVideo, peekTransparency, customImageName, setCustomImage } from '../shell/backdrop';
 import { toastError } from '../components/toast';
@@ -9,7 +9,6 @@ import { fetchCatalog } from '../format';
 import { ref, onMounted } from 'vue';
 
 // 界面设置卡（SettingsView.axaml「界面设置」）：主题色块、强调色点、显示语言、减少动画。
-const languageNames: Record<Language, string> = { 'zh-Hans': '简体中文', en: 'English', ja: '日本語' };
 
 function origin(e: MouseEvent) {
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
