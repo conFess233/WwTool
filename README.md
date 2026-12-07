@@ -13,11 +13,14 @@
 
 简体中文 | [English](docs/README_en.md) | [日本語](docs/README_ja.md)
 
-[功能](#features) · [下载](#download) · [快速上手](#quick-start) · [Web 端](#web) · [数据与隐私](#data) · [已知限制](#limitations) · [文档](#docs) · [更新日志](CHANGELOG.md)
+[功能](#features) · [下载](#download) · [快速上手](#quick-start) · [Web 端](#web) · [数据与隐私](#data) · [已知限制](#limitations) · [技术栈](#tech) · [文档](#docs) · [更新日志](CHANGELOG.md)
 
 </div>
 
 《鸣潮》的 Windows 桌面工具：查看账号资料和角色，整理并统计抽卡记录，所有数据保存在本地。支持多账号、多 UID，界面有简体中文、英文和日文。
+
+> [!TIP]
+> **快速体验**：不想下载？打开 Web 端 **[wwtool.confess233.me](https://wwtool.confess233.me)**，粘贴抽卡链接就能看统计和图表，无需安装、无需注册，记录只保存在当前浏览器。手机也能用。详见 [Web 端](#web)。
 
 ![首页](docs/Img/home.png)
 
@@ -103,16 +106,16 @@ powershell -ExecutionPolicy Bypass -File scripts/publish.ps1
 </details>
 
 <a id="web"></a>
-## Web 端（开发中）
+## Web 端
 
-WwTool 正在开发浏览器版本，界面与桌面端一致，后端复用同一套抽卡统计与资料解析代码，目前还没有公开部署。
+WwTool 的浏览器版本已上线：**[wwtool.confess233.me](https://wwtool.confess233.me)**。界面与桌面端一致，后端复用同一套抽卡统计与资料解析代码。
 
 - **游戏密码和凭据不交给服务器**：游戏登录只在浏览器内完成，密码用完即清空；用于刷新资料的 OauthCode 只加密保存在你自己的浏览器里。
 - **不登录也能用**：直接粘贴抽卡链接导入，记录只保存在当前浏览器；注册站点账号（用户名 + 密码）后可以上传到云端，换设备也能看。
 - **绑定 UID** 有两种方式：提交一次抽卡链接（链接本身不保存），或登录游戏账号自动绑定其下全部 UID。
 - 支持首页、活动、抽卡统计与图表、角色数据与角色详情、探索、摩托和账号管理，第一次进入时会弹出使用说明；手机浏览器也能正常使用。角色数据来自官方攻略站，它不允许其他网站直接访问，同步时由服务器代为请求，攻略站授权只经过、不保存。
 
-本地运行方法、安全设计与配置说明见 [Web 端说明](web/README.md)。
+本地运行方法、安全设计与配置说明见 [Web 端说明](web/README.md)，部署步骤见 [部署说明](web/DEPLOY.md)。
 
 <a id="data"></a>
 ## 数据与隐私
@@ -137,6 +140,19 @@ WwTool 正在开发浏览器版本，界面与桌面端一致，后端复用同�
 - **账号资料只显示接口返回的内容**：没有完整的角色面板和声骸词条，探索数量也不等于地图探索度。拿不到的值显示为未知，不会当作 0。
 - **网络或接口变化可能导致获取失败**：游戏资料、图片、背景或公告更新失败时，会继续使用上次成功的数据，稍后可以重试。
 - **动态背景**播放时大约多占 150～200 MB 内存，默认关闭。窗口最小化或失去焦点时会暂停。
+
+<a id="tech"></a>
+## 技术栈
+
+| 部分 | 目录 | 技术 |
+| --- | --- | --- |
+| 桌面端 | `src/UI` | C# · .NET 10 · [Avalonia](https://avaloniaui.net/) 12（Fluent 主题）· CommunityToolkit.Mvvm · Microsoft.Extensions.Hosting（依赖注入）· Vortice（Media Foundation + Direct3D 11，动态背景的硬件解码） |
+| 核心库 | `src/Core` | 抽卡解析与统计、账号资料映射、公告与挑战数据，桌面端与 Web 后端共用；EF Core 10 + SQLite 本地存储，Windows DPAPI 加密登录凭据 |
+| Web 前端 | `web` | Vue 3 · TypeScript · Vite 7 · Vue Router · ECharts · DOMPurify |
+| Web 后端 | `src/Web` | ASP.NET Core 10 Minimal API，同源托管前端构建产物；EF Core + SQLite |
+| 游戏资料 | `catalog` | 角色、武器等资料（JSON）与图标，随程序内置，运行时从本仓库同步 |
+
+发布包由 `scripts/publish.ps1` 生成。
 
 <a id="docs"></a>
 ## 文档与反馈
