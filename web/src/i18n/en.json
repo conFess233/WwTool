@@ -134,5 +134,9 @@
   "Web_WelcomeUiTitle": "The button at the bottom right",
   "Web_WelcomeUiText": "Each page's actions, such as fetching Convene records or refreshing data, live in the button at the bottom right. Rest the pointer on an empty area to fade the page and see the background.",
   "Web_WelcomeStart": "Get started",
-  "Web_WelcomeReopen": "Getting started"
+  "Web_WelcomeReopen": "Getting started",
+  "Web_LangPromptTitle": "Current language: {0}",
+  "Web_LangPromptHint": "Want to switch? You can also change it later in Settings.",
+  "Web_LangPromptKeep": "Keep",
+  "Web_LangPromptSwitch": "Switch to {0}"
 }

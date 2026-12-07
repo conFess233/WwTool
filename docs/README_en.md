@@ -13,11 +13,14 @@ A Wuthering Waves toolbox · Account data, Resonators and Convene statistics
 
 [简体中文](../README.md) | English | [日本語](README_ja.md)
 
-[Features](#features) · [Download](#download) · [Quick start](#quick-start) · [Web version](#web) · [Data & privacy](#data) · [Known limitations](#limitations) · [Docs](#docs) · [Changelog](../CHANGELOG.md)
+[Features](#features) · [Download](#download) · [Quick start](#quick-start) · [Web version](#web) · [Data & privacy](#data) · [Known limitations](#limitations) · [Tech stack](#tech) · [Docs](#docs) · [Changelog](../CHANGELOG.md)
 
 </div>
 
 A Windows desktop tool for Wuthering Waves: view your account and Resonators, and keep and analyze your Convene history. All data is stored locally. Supports multiple accounts and UIDs, with Simplified Chinese, English and Japanese interfaces.
+
+> [!TIP]
+> **Try it now**: don't want to download anything? Open the web version at **[wwtool.confess233.me](https://wwtool.confess233.me)** and paste a Convene link to see your statistics and charts. No install, no sign-up; your records stay in your browser. It works on phones too. See [Web version](#web).
 
 ![Home](Img/home.png)
 
@@ -105,9 +108,9 @@ The archives and `SHA256SUMS.txt` are written to `publish/`. Add `-Only single,s
 </details>
 
 <a id="web"></a>
-## Web version (in development)
+## Web version
 
-A browser version of WwTool is in development. It looks the same as the desktop app and its backend reuses the same Convene statistics and data parsing code. It is not publicly deployed yet.
+The browser version of WwTool is live at **[wwtool.confess233.me](https://wwtool.confess233.me)**. It looks the same as the desktop app and its backend reuses the same Convene statistics and data parsing code.
 
 - **Your game password and credentials never reach the server**: game login happens entirely in the browser and the password is cleared right after use; the OauthCode used to refresh your data is stored only in your own browser, encrypted.
 - **No sign-in required**: paste a Convene link to import your records, which are then stored only in this browser. Create a site account (username + password) to upload them to the cloud and see them on any device.
@@ -139,6 +142,19 @@ See the [Web version guide](../web/README.md) (Chinese) for how to run it locall
 - **Account data only shows what the API returns.** There is no full character panel or Echo stats, and exploration counts are not the in-game exploration percentage. Missing values are shown as unknown, never as 0.
 - **Network or API changes can cause fetches to fail.** If game data, images, the background or announcements fail to update, the last successful data is kept; try again later.
 - **The animated background** uses about 150–200 MB of extra memory while playing and is off by default. It pauses when the window is minimized or loses focus.
+
+<a id="tech"></a>
+## Tech stack
+
+| Part | Folder | Technology |
+| --- | --- | --- |
+| Desktop app | `src/UI` | C# · .NET 10 · [Avalonia](https://avaloniaui.net/) 12 (Fluent theme) · CommunityToolkit.Mvvm · Microsoft.Extensions.Hosting (dependency injection) · Vortice (Media Foundation + Direct3D 11 hardware decoding for the animated background) |
+| Core library | `src/Core` | Convene parsing and statistics, account data mapping, announcements and endgame data, shared by the desktop app and the web backend; local storage with EF Core 10 + SQLite, login credentials encrypted with Windows DPAPI |
+| Web frontend | `web` | Vue 3 · TypeScript · Vite 7 · Vue Router · ECharts · DOMPurify |
+| Web backend | `src/Web` | ASP.NET Core 10 Minimal API, serving the frontend build from the same origin; EF Core + SQLite |
+| Game data | `catalog` | Resonator, weapon and other data (JSON) plus icons, bundled with the app and synced from this repository at runtime |
+
+Release archives are built with `scripts/publish.ps1`.
 
 <a id="docs"></a>
 ## Docs & feedback

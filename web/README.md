@@ -1,7 +1,9 @@
 # WwTool Web 端
 
+简体中文 | [日本語](README_ja.md)
+
 > [!NOTE]
-> Web 端还在开发中（分支 `dev-web`），目前没有公开部署。下面的说明面向想在本地运行或参与开发的人。
+> Web 端已上线：[wwtool.confess233.me](https://wwtool.confess233.me)，直接打开即可使用。代码在分支 `dev-web` 上开发，下面的说明面向想在本地运行、自行部署或参与开发的人。
 
 WwTool 的浏览器版本：界面、主题和动画与桌面端保持一致，后端复用桌面端的 `WwTool.Core`（抽卡解析与统计、账号资料映射、公告与挑战数据）。
 

@@ -134,5 +134,9 @@
   "Web_WelcomeUiTitle": "右下角的按钮",
   "Web_WelcomeUiText": "各页面的操作（如获取抽卡记录、刷新数据）都在右下角的按钮里；鼠标停在空白处会淡出界面，方便查看背景。",
   "Web_WelcomeStart": "开始使用",
-  "Web_WelcomeReopen": "使用说明"
+  "Web_WelcomeReopen": "使用说明",
+  "Web_LangPromptTitle": "当前界面语言：{0}",
+  "Web_LangPromptHint": "要切换成其他语言吗？之后也可以在设置里更改。",
+  "Web_LangPromptKeep": "保持不变",
+  "Web_LangPromptSwitch": "切换为 {0}"
 }
